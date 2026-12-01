@@ -82,6 +82,20 @@ button {
     gap: 8px;
 }
 
+.brand {
+    color: inherit;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: inherit;
+}
+
+.brand:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
 .menu-toggle,
 .menu-button {
     display: none;
@@ -136,74 +150,6 @@ a:hover {
 
     border-radius: 50%;
     object-fit: cover;
-    transition: transform 1s ease;
-}
-
-
-#transition {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: black;
-    opacity: 0;
-    visibility: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    overflow: hidden;
-}
-
-#transition.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-#transition img {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    object-fit: cover;
-    transform: scale(1);
-    transition: transform 1s ease;
-}
-
-#transition.zoom img {
-    transform: scale(8);
-}
-
-#hollowPurple {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-#transition img {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    transition: transform 1s ease;
-}
-
-#transition.active img {
-    transform: scale(8);
-}
-
-#hollowPurple {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 #main-text {
@@ -213,7 +159,7 @@ a:hover {
     color: rgb(175, 174, 174);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
     .box {
         gap: 12px;
         flex-wrap: wrap;
@@ -221,6 +167,7 @@ a:hover {
     }
 
     .menu-toggle {
+        display: block;
         position: absolute;
         width: 1px;
         height: 1px;
@@ -233,12 +180,60 @@ a:hover {
     }
 
     .menu-button {
-        display: block;
-        padding: 8px 12px;
-        border-radius: 5px;
-        background: rgb(28, 107, 255);
-        color: white;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 14px 10px 42px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 10px;
+        background: rgba(18, 45, 115, 0.8);
+        color: #fff;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
         cursor: pointer;
+    }
+
+    .menu-button::before,
+    .menu-button::after {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        content: "";
+    }
+
+    .menu-button::before {
+        box-shadow: 0 -6px currentColor, 0 6px currentColor;
+        transform: translateY(-50%);
+    }
+
+    .menu-button::after {
+        opacity: 0;
+        transform: translateY(-50%) rotate(-45deg);
+    }
+
+    .menu-button:hover {
+        background: rgba(18, 61, 156, 0.95);
+        transform: translateY(-1px);
+    }
+
+    .menu-toggle:checked + .menu-button {
+        background: rgba(18, 61, 156, 0.95);
+    }
+
+    .menu-toggle:checked + .menu-button::before {
+        background: currentColor;
+        box-shadow: none;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    .menu-toggle:checked + .menu-button::after {
+        opacity: 1;
     }
 
     .menu-toggle:focus-visible + .menu-button {
@@ -247,23 +242,55 @@ a:hover {
     }
 
     .navbar {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 16px;
+        z-index: 1000;
         display: none;
-        flex: 0 0 100%;
+        box-sizing: border-box;
+        width: min(280px, calc(100vw - 32px));
+        max-height: calc(100vh - 110px);
         flex-direction: column;
         align-items: stretch;
-        gap: 6px;
+        gap: 4px;
+        overflow-y: auto;
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        background: rgba(38, 38, 44, 0.97);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(12px);
     }
 
     .menu-toggle:checked + .menu-button + .navbar {
         display: flex;
     }
 
-    .link {
-        display: block;
+    .navbar .link {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
         width: 100%;
-        padding: 8px;
-        font-size: 12px;
-        text-align: center;
+        min-height: 44px;
+        margin: 0;
+        padding: 11px 12px;
+        border-radius: 9px;
+        background: transparent;
+        color: #fff;
+        font-size: 15px;
+        text-align: left;
+        transform: none;
+    }
+
+    .navbar .link:hover {
+        background: rgba(28, 107, 255, 0.28);
+        color: #fff;
+        transform: none;
+    }
+
+    .navbar .link:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 1px;
     }
 
 
@@ -297,5 +324,13 @@ a:hover {
         aspect-ratio: 1 / 1;
         object-fit: cover;
         margin: 12px auto 0;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+    .content {
+        max-width: 760px;
+        margin-right: auto;
+        margin-left: auto;
     }
 }

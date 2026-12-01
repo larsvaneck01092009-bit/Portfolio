@@ -10,24 +10,17 @@
 </head>
 
 <body>
-    <div id="transition">
-        <img src="foto/Satoru_Gojo.png" alt="">
-
-        <video id="hollowPurple" muted playsinline>
-            <source src="video/animation.mp4" type="video/mp4">
-        </video>
-    </div>
-        <header class="box">
-            <strong>Lars</strong>
-            <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-controls="main-nav">
-            <label class="menu-button" for="menu-toggle">Menu</label>
-            <nav class="navbar" id="main-nav" aria-label="Hoofdnavigatie">
-                <a href="index.html" class="link"><strong>Home</strong></a>
-                <a href="html/projecten.html" class="link"><strong>Projecten</strong></a>
-                <a href="html/vaardigheden.html" class="link"><strong>Vaardigheden</strong></a>
-                <a href="html/contact.html" class="link"><strong>Contact</strong></a>
-            </nav>
-        </header>
+    <header class="box">
+        <a class="brand" href="index.html"><strong>Lars</strong></a>
+        <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-controls="main-nav">
+        <label class="menu-button" for="menu-toggle">Menu</label>
+        <nav class="navbar" id="main-nav" aria-label="Hoofdnavigatie">
+            <a href="index.html" class="link"><strong>Home</strong></a>
+            <a href="html/projecten.html" class="link"><strong>Projecten</strong></a>
+            <a href="html/vaardigheden.html" class="link"><strong>Vaardigheden</strong></a>
+            <a href="html/contact.html" class="link"><strong>Contact</strong></a>
+        </nav>
+    </header>
     <div class="content">
         <div class="text">
             <p id="groot">Wie ben ik?</p>
@@ -41,9 +34,16 @@
                 en computers volledig kan repareren, problemen kan opsporen en onderdelen kan vervangen. Zo wil ik mijn
                 kennis en vaardigheden steeds verder ontwikkelen.</p>
         </div>
+        <div class="text mobile-welcome">
+            <p class="welcome-title">Welkom op mijn website</p>
+        </div>
+        <div class="text mobile-intro">
+            <p class="intro-text">Ik ben Lars, software developer in opleiding. Ik bouw graag websites en leer steeds
+                nieuwe dingen.</p>
+        </div>
         <div class="right">
 
-            <img src="foto/Satoru.png" alt="Mijn foto" class="profiel">
+            <img src="foto/1.png" alt="Mijn foto" class="profiel">
 
             <div class="project">
                 <h4>Nieuwste project!</h4>
@@ -54,32 +54,6 @@
         </div>
     </div>
 
-    <script>
-        const projectLink = document.getElementById("projectLink");
-        const transition = document.getElementById("transition");
-        const transitionImage = document.querySelector("#transition img");
-        const video = document.getElementById("hollowPurple");
-
-        projectLink.addEventListener("click", function (event) {
-            event.preventDefault();
-
-            transition.classList.add("active");
-
-            setTimeout(function () {
-                transition.classList.add("zoom");
-            }, 50);
-
-            setTimeout(function () {
-                transitionImage.style.display = "none";
-                video.style.display = "block";
-                video.play();
-            }, 1050);
-
-            video.addEventListener("ended", function () {
-                window.location.href = "html/projecten.html";
-            }, { once: true });
-        });
-    </script>
 </body>
 
 </html>
