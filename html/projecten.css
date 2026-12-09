@@ -133,7 +133,8 @@ button {
 }
 
 .project-info p {
-    margin: 4px 0 10px;
+    margin: 0px 0 0px;
+    font-size: 14px;
 }
 
 .project-stats {

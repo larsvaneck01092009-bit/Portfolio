@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101923">
+  <title>Steam Controller Desk Drive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Steam Controller Desk Drive home">
+      <span>Steam Controller Desk Drive</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#guide">How to use</a>
+      <a href="#drive">Drive controls</a>
+      <a href="#connection">Connection</a>
+    </nav>
+    <span class="topbar-note">A small WebHID experiment</span>
+  </header>
+
+  <main class="app">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">STEAM CONTROLLER PROJECT</p>
+        <h1 id="hero-title">Move it with<br>haptics.</h1>
+        <p class="hero-copy">
+          This experiment uses the controller's built-in haptic motors to move it across a smooth surface.
+          Connect your controller, then hold a direction.
+        </p>
+        <a class="hero-link" href="#guide">How to use it <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-image">
+        <img
+          src="assets/steam-controller.jpg"
+          alt="A black Steam Controller photographed on a wooden surface"
+          width="960"
+          height="668"
+        >
+      </div>
+      <div class="hero-bottom">
+        <span>For use on a flat, clear surface</span>
+      </div>
+    </section>
+
+    <section class="getting-started" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GETTING STARTED</p>
+          <h2 id="guide-title">How to use it</h2>
+        </div>
+        <p class="section-intro">Connect first, then hold a direction to move.</p>
+      </div>
+
+      <div class="setup-grid">
+        <article class="guide-card">
+          <h3>Before you start</h3>
+          <ol class="steps">
+            <li><span class="step-number">1</span><span>Place your controller on a <strong>flat, smooth surface</strong> with room around it.</span></li>
+            <li><span class="step-number">2</span><span>Connect it below using a <strong>WebHID browser</strong> such as Chrome or Edge.</span></li>
+            <li><span class="step-number">3</span><span>Hold a direction to move. <strong>Release to stop.</strong> Keep a hand nearby.</span></li>
+          </ol>
+          <p class="safety-note">Movement can be unpredictable. Keep the controller away from edges, pets, and fragile items.</p>
+        </article>
+
+        <article class="connection-card" id="connection">
+          <div class="connection-icon" aria-hidden="true"><span></span></div>
+          <h3>Connect your controller</h3>
+          <p class="connection-copy">Grant this page access to your Steam Controller to enable the drive pad.</p>
+          <p id="status" class="status-line" role="status">Not connected</p>
+          <button id="connectButton" class="connect-button">
+            <span class="connect-dot" aria-hidden="true"></span>
+            Connect controller
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="browser-hint">Requires Chrome or Edge on localhost or HTTPS</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="controls" id="drive" aria-labelledby="drive-title">
+      <div class="drive-heading">
+        <div>
+          <p class="eyebrow">DRIVE</p>
+          <h2 id="drive-title">Choose a direction</h2>
+        </div>
+        <p class="drive-hint">Press and hold · release to stop</p>
+      </div>
+      <div class="drive-layout">
+        <div class="drive-pad" aria-label="Drive direction controls">
+          <button class="drive-button forward" data-direction="FORWARD" disabled>
+            <span class="direction-icon" aria-hidden="true">↑</span><span>Forward</span><kbd>W / I</kbd>
+          </button>
+          <button class="drive-button left" data-direction="LEFT" disabled>
+            <span class="direction-icon" aria-hidden="true">←</span><span>Left</span><kbd>A / J</kbd>
+          </button>
+          <button class="drive-button right" data-direction="RIGHT" disabled>
+            <span class="direction-icon" aria-hidden="true">→</span><span>Right</span><kbd>D / L</kbd>
+          </button>
+        </div>
+        <aside class="drive-aside">
+          <div class="drive-aside-top">
+            <span class="pulse-icon" aria-hidden="true">〰</span>
+            <span>MOTOR TEST</span>
+          </div>
+          <p>Want to check that the motors respond? Send a short pulse to both sides.</p>
+          <button id="testButton" class="secondary-button" disabled>Test pulse <span aria-hidden="true">↗</span></button>
+          <button id="stopMotors" class="stop-button" disabled>Emergency stop</button>
+        </aside>
+      </div>
+    </section>
+
+    <details class="device-details">
+      <summary><span>Controller diagnostics</span><span class="details-hint">Device information</span></summary>
+      <pre id="deviceInfo">No device detected.</pre>
+    </details>
+
+    <footer class="footer">
+      <span>Steam Controller Desk Drive</span>
+      <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Steam_Controller_(top)_(24525157630).jpg" target="_blank" rel="noreferrer">Les Orchard / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>. Not affiliated with Valve.</span>
+    </footer>
+  </main>
+</body>
+</html>
