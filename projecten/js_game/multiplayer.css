@@ -1,0 +1,135 @@
+       * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            background: #242424;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .lobby {
+            width: 90%;
+            max-width: 430px;
+            padding: 30px;
+            background: #353535;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 32px;
+        }
+
+        h2 {
+            margin-top: 25px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2684ff;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #126bd8;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .room-code {
+            margin: 15px 0;
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #ffd43b;
+        }
+
+        .status {
+            margin-top: 20px;
+            min-height: 24px;
+            color: #bdbdbd;
+        }
+
+        .divider {
+            margin: 25px 0;
+            border-top: 1px solid #555;
+        }
+        .intro {
+            width: 90%;
+            max-width: 430px;
+            padding: 30px;
+            background: #353535;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+        }
+
+        .intro h1 {
+            text-align: center;
+        }
+
+        .intro ol {
+            margin: 20px 0 0;
+            padding-left: 22px;
+            line-height: 1.55;
+        }
+
+        .intro li + li {
+            margin-top: 10px;
+        }
+
+        .intro h2 {
+            margin: 22px 0 8px;
+            font-size: 20px;
+            text-align: left;
+        }
+
+        .intro ul {
+            margin: 10px 0;
+            padding-left: 22px;
+            line-height: 1.55;
+        }
+
+        .intro ul li + li {
+            margin-top: 8px;
+        }
+
+        .intro .upgrade-list {
+            margin-top: 0;
+            padding-left: 42px;
+        }
+
+        .intro p {
+            line-height: 1.55;
+        }

@@ -5,100 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multiplayer Lobby</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #242424;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-
-        .lobby {
-            width: 90%;
-            max-width: 430px;
-            padding: 30px;
-            background: #353535;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.35);
-        }
-
-        h1 {
-            margin-top: 0;
-            font-size: 32px;
-        }
-
-        h2 {
-            margin-top: 25px;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            margin-top: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #2684ff;
-            color: white;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #126bd8;
-        }
-
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            margin-top: 12px;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            text-align: center;
-        }
-
-        .room-code {
-            margin: 15px 0;
-            font-size: 34px;
-            font-weight: bold;
-            letter-spacing: 5px;
-            color: #ffd43b;
-        }
-
-        .status {
-            margin-top: 20px;
-            min-height: 24px;
-            color: #bdbdbd;
-        }
-
-        .divider {
-            margin: 25px 0;
-            border-top: 1px solid #555;
-        }
-    </style>
+    <link rel="stylesheet" href="multiplayer.css">
 </head>
 
 <body>
+ <div class="intro">
+        <h1>How to Play</h1>
 
+        <p>One player selects <strong>Create Room</strong> and shares the generated 6-digit code with a friend.</p>
+        <p>The other player enters the code under <strong>Join a Room</strong>, then selects <strong>Join Room</strong>.</p>
+        <p>The match starts automatically after both players join, with the host as Player 1 and the joining player as Player 2.</p>
+        <p>Player 1 moves with <strong>WASD</strong> and shoots with <strong>F</strong>, while Player 2 moves with the <strong>Arrow keys</strong> and shoots with <strong>Enter</strong>.</p>
+        <p>Reduce the opponent's health to 0 to win, then let the loser choose an upgrade for the next round.</p>
+        </div>
     <div class="lobby">
 
-        <h1>🎮 Game Lobby</h1>
+        <h1> Game Lobby</h1>
 
         <p>Create a room or join a friend's room.</p>
 
@@ -135,6 +57,19 @@
     </div>
 
     <script>
+        const introBox = document.querySelector(".intro");
+        const lobbyBox = document.querySelector(".lobby");
+
+        function matchIntroHeight() {
+            introBox.style.height = `${lobbyBox.offsetHeight}px`;
+        }
+
+        matchIntroHeight();
+        window.addEventListener("resize", matchIntroHeight);
+
+        if ("ResizeObserver" in window) {
+            new ResizeObserver(matchIntroHeight).observe(lobbyBox);
+        }
 
         // Handles room creation, joining, and waiting for the second player.
         const API_URL = "api.php";
